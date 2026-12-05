@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenseFlow — Smart Budget Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>ExpenseFlow</h1>
+      <p>Track your daily income and expenses in real time.</p>
+    </header>
+
+    <!-- Summary Dashboard Cards -->
+    <section class="summary-grid" aria-label="Financial Summary">
+      <div class="glass-card balance-card">
+        <span class="card-label">Current Balance</span>
+        <h2 id="balance">₹0.00</h2>
+      </div>
+      <div class="glass-card income-card">
+        <span class="card-label">Total Income</span>
+        <h2 id="total-income">+₹0.00</h2>
+      </div>
+      <div class="glass-card expense-card">
+        <span class="card-label">Total Expense</span>
+        <h2 id="total-expense">-₹0.00</h2>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Add Transaction Form -->
+      <section class="glass-card form-section">
+        <h3>Add Transaction</h3>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="desc-input">Description</label>
+            <input
+              type="text"
+              id="desc-input"
+              placeholder="e.g., Freelance Project, Groceries"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount-input">Amount (₹)</label>
+              <input
+                type="number"
+                id="amount-input"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="type-input">Type</label>
+              <select id="type-input">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income (+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category-input">Category</label>
+            <select id="category-input">
+              <option value="Food">Food & Dining</option>
+              <option value="Travel">Travel & Fuel</option>
+              <option value="Bills">Bills & Utilities</option>
+              <option value="Tech">Tech & Learning</option>
+              <option value="Salary">Salary / Freelance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- Transaction History -->
+      <section class="glass-card history-section">
+        <div class="history-header">
+          <h3>History</h3>
+          <button id="clear-all-btn" class="btn-danger-outline" type="button">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Live Search & Category Filter -->
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search description..."
+            aria-label="Search transactions"
+          />
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Food">Food & Dining</option>
+            <option value="Travel">Travel & Fuel</option>
+            <option value="Bills">Bills & Utilities</option>
+            <option value="Tech">Tech & Learning</option>
+            <option value="Salary">Salary / Freelance</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <ul id="transaction-list" class="transaction-list"></ul>
+        <p id="empty-state" class="empty-state">No transactions yet. Add one to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
